@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemma-based Local Document Creator</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container glass">
+        <h1>Gemma-based Local Document Creator</h1>
+        <p class="subtitle">Local RAG 12B Powered Generator</p>
+        
+        <form id="generateForm">
+            <div class="form-group">
+                <label>Source Documents</label>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <button type="button" id="addFilesBtn" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 4px; cursor: pointer;">+ Add Files</button>
+                    <input type="file" id="fileInput" name="files" multiple accept=".txt,.csv,.md,.docx,.pdf" style="display: none;">
+                </div>
+                <div id="fileListContainer" style="background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 10px; min-height: 40px; color: #ccc; font-size: 0.9rem;">
+                    No files added yet. Click "+ Add Files" to select documents.
+                </div>
+                <small style="color: #ccc; font-size: 0.8rem; display: block; margin-top: 5px;">Files are processed strictly in-memory and never leave your local machine.</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="prompt">Prompt / Instructions</label>
+                <textarea id="prompt" name="prompt" rows="4" placeholder="e.g. Read the CVs in this folder and write a 1-page summary of the candidate's qualifications..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="outputFormat">Output Format</label>
+                <select id="outputFormat" name="output_format">
+                    <option value="docx">Word Document (.docx)</option>
+                    <option value="pptx">PowerPoint Presentation (.pptx)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="templateFile">Template File (Optional)</label>
+                <input type="file" id="templateFile" name="template" accept=".docx,.pptx">
+            </div>
+            
+            <button type="submit" id="submitBtn" class="primary">Generate Draft</button>
+        </form>
+        
+        <div id="status" class="hidden"></div>
+
+        <!-- NEW EDITOR VIEW -->
+        <div id="editorView" class="hidden" style="margin-top: 30px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2 style="margin: 0; font-size: 1.5rem; color: #fff;">Review & Refine Draft</h2>
+                <button id="exportBtn" style="padding: 0.5rem 1rem; background: var(--primary-color); border: none; border-radius: 4px; color: white; cursor: pointer; font-weight: 600;">Export Final Document</button>
+            </div>
+            
+            <p style="color: #ccc; margin-bottom: 15px; font-size: 0.9rem;">You can type directly into the box below to make manual edits. <b>To ask Gemma to rewrite a specific section, highlight the text with your mouse.</b></p>
+            
+            <textarea id="draftEditor" style="width: 100%; height: 400px; padding: 15px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-family: inherit; font-size: 1rem; line-height: 1.5; resize: vertical;"></textarea>
+            
+            <div id="rewriteToolbar" class="hidden" style="margin-top: 15px; padding: 15px; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--primary-color); border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                <label style="display: block; margin-bottom: 8px; color: #fff; font-weight: 500;">Instruction for highlighted text:</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="rewriteInstruction" placeholder="e.g. Make this sound more professional, or expand on this..." style="flex-grow: 1; padding: 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white;">
+                    <button id="rewriteBtn" style="padding: 10px 20px; background: #fff; color: #1e1e24; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; white-space: nowrap;">Rewrite Selection</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

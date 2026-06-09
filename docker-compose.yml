@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  gemmadocgen:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      # Assuming Ollama is running on the host machine natively (outside of Docker)
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      # Configure the maximum allowed upload payload per session
+      - MAX_UPLOAD_MB=5
